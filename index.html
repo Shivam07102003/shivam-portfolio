@@ -140,6 +140,269 @@
       border-color: var(--user-teal-border);
     }
 
+    .certifications-section {
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .certifications-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+
+    .certification-card {
+      display: flex;
+      flex-direction: column;
+      min-height: 230px;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      background: none;
+      border: 0;
+      border-radius: 16px;
+      perspective: 1000px;
+      overflow: visible;
+    }
+
+    .certification-inner {
+      position: relative;
+      width: 100%;
+      min-height: 230px;
+      transform-style: preserve-3d;
+      transition: transform .6s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .certification-card.is-flipped .certification-inner {
+      transform: rotateY(180deg);
+    }
+
+    .certification-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 1.35rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      overflow: hidden;
+      backface-visibility: hidden;
+    }
+
+    .certification-front {
+      color: #fff;
+      isolation: isolate;
+      padding: 1.35rem 1.35rem .55rem;
+      background: #071018;
+    }
+
+    .certification-front::before,
+    .certification-front::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .certification-front::before {
+      z-index: -2;
+      background-image: var(--cert-bg);
+      background-position: center;
+      background-size: cover;
+      filter: blur(3px);
+      opacity: .38;
+      transform: scale(1.08);
+    }
+
+    .certification-front::after {
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(7, 16, 24, .45), rgba(7, 16, 24, .76));
+    }
+
+    .certification-front h3,
+    .certification-front p {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+    }
+
+    .certification-front h3 {
+      max-width: 96%;
+      margin: .25rem 0 0;
+      padding: .55rem .7rem;
+      background: rgba(3, 10, 16, .46);
+      border: 1px solid rgba(53, 214, 200, .28);
+      border-radius: 9px;
+      font-family: "Inter", sans-serif;
+      font-size: .92rem;
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -.015em;
+      text-align: center;
+      text-wrap: balance;
+      transition: color .25s ease, transform .25s ease, background .25s ease;
+    }
+
+    .certification-back {
+      position: absolute;
+      align-items: center;
+      justify-content: flex-end;
+      gap: .7rem;
+      color: #fff;
+      background: #071018;
+      padding: .65rem .7rem .35rem;
+      transform: rotateY(180deg);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .certification-back img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .certification-back-label {
+      position: absolute;
+      z-index: 2;
+      margin: 0;
+      width: fit-content;
+      right: .55rem;
+      bottom: .45rem;
+      padding: .24rem .45rem;
+      color: var(--user-teal);
+      background: var(--user-teal-soft);
+      border: 1px solid var(--user-teal-border);
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: .58rem;
+      letter-spacing: normal;
+      text-align: center;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, .18);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: color .25s ease, opacity .25s ease, transform .25s ease;
+    }
+
+    .certification-front > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .certification-card:hover,
+    .certification-card:focus-visible {
+      transform: translateY(-5px);
+      border-color: var(--user-teal-border);
+      box-shadow: 0 16px 34px var(--user-teal-soft);
+      outline: none;
+    }
+
+    .certification-brand {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      margin-bottom: 1.1rem;
+      justify-content: center;
+      color: #fff;
+      font-family: "Inter", sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+      transition: color .25s ease, transform .25s ease;
+    }
+
+    .certification-logo {
+      display: none;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75%);
+      border-radius: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.25);
+    }
+
+    .certification-card h3 {
+      margin: 0 0 .65rem;
+      color: #fff;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.03rem;
+      line-height: 1.35;
+    }
+
+    .certification-card p {
+      margin: auto 0 0;
+      color: rgba(255,255,255,.82);
+      font-size: .82rem;
+    }
+
+    .certification-card p::after {
+      content: "  ↗";
+      color: var(--user-teal);
+      font-size: 1rem;
+    }
+
+    .certification-front .certification-brand,
+    .certification-front h3,
+    .certification-front p {
+      cursor: pointer;
+    }
+
+    .certification-front p {
+      margin: auto 0 0;
+      color: #fff;
+      font-size: .68rem;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      text-align: center;
+      transition: color .25s ease, transform .25s ease;
+    }
+
+    .certification-front p::after {
+      content: none;
+    }
+
+    .certification-card:hover .certification-front h3 {
+      color: var(--user-teal);
+      transform: translateX(5px) scale(1.02);
+      background: rgba(3, 10, 16, .62);
+      border-color: var(--user-teal-border);
+    }
+
+    .certification-card:hover .certification-brand {
+      color: var(--user-teal);
+      transform: scale(1.06);
+    }
+
+    .certification-front h3:hover {
+      color: var(--user-teal);
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .certification-card:hover .certification-front p,
+    .certification-card:hover .certification-back-label {
+      color: var(--user-teal);
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(-2px);
+    }
+
+    .certification-front h3,
+    .certification-back-label {
+      transition: color .25s ease, transform .25s ease;
+    }
+
     @media (max-width: 700px) {
       .hero-initials {
         width: 230px;
@@ -150,6 +413,10 @@
       .hero-profile {
         width: 230px;
         height: 230px;
+      }
+
+      .certifications-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -186,6 +453,7 @@
         <li><a href="#experience">Experience</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
@@ -662,6 +930,107 @@
       </div>
     </section>
 
+    <!-- ===== Google Cloud Certifications ===== -->
+    <section class="section certifications-section" id="certifications">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Google Cloud Certifications</h2>
+          <p>Verified Google Skills badges and cloud learning achievements.</p>
+        </div>
+
+        <div class="certifications-grid">
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-generative-ai.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/30130781" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Introduction to Generative AI</h3>
+            <p>View public badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-prepare-data.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/29983725" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Prepare Data for ML APIs on Google Cloud</h3>
+            <p>View public badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-secure-network.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/29983086" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Build a Secure Google Cloud Network</h3>
+            <p>View public badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-app-dev.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/29604852" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Set Up an App Dev Environment on Google Cloud</h3>
+            <p>View public badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-load-balancing.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/29602437" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Implementing Cloud Load Balancing for Compute Engine</h3>
+            <p>View public badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-data-ml-ai.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/29301119" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Google Cloud Computing Foundations: Data, ML, and AI in Google Cloud</h3>
+            <p>View public badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-networking-security.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/28899835" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Google Cloud Computing Foundations: Networking &amp; Security in Google Cloud</h3>
+            <p>View public badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-infrastructure.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/28644970" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Google Cloud Computing Foundations: Infrastructure in Google Cloud</h3>
+            <p>View public badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/google-data-analytics.jpg')" href="https://www.skills.google/public_profiles/68a8a4f2-7c04-4602-b12b-f16280922c6b/badges/27803266" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">G</span>Google Skills</div>
+            <h3>Introduction to Data Analytics in Google Cloud</h3>
+            <p>View public badge</p>
+          </a>
+        </div>
+
+        <div class="section-head reveal" style="margin-top:4rem;">
+          <h2>Additional Certifications</h2>
+          <p>Other technical training, course, and industry credentials.</p>
+        </div>
+
+        <div class="certifications-grid">
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/aws-ml-foundations.png')" href="https://www.credly.com/go/0y1bIwGO" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">A</span>AWS Academy</div>
+            <h3>AWS Academy Graduate - Machine Learning Foundations</h3>
+            <p>View Credly badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/aws-ml-nlp.png')" href="https://www.credly.com/go/ZheqvWFM" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">A</span>AWS Academy</div>
+            <h3>AWS Academy Graduate - Machine Learning for Natural Language Processing</h3>
+            <p>View Credly badge</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/programming-c-cpp.png')" href="certificates/programming-c-cpp.pdf" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">C++</span>Internshala</div>
+            <h3>Programming with C and C++</h3>
+            <p>Open certificate</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/ethical-hacking.png')" href="https://ude.my/UC-402b8667-9c02-4054-9e5f-bb0c2f2538eb" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">U</span>Udemy</div>
+            <h3>Complete Ethical Hacking Bootcamp 2022: Zero to Mastery</h3>
+            <p>View certificate</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/embrizon-internship.png')" href="certificates/embrizon-internship.pdf" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">E</span>Embrizon Technologies</div>
+            <h3>Data Science Internship</h3>
+            <p>Open certificate</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/embrizon-project.png')" href="certificates/embrizon-project-completion.pdf" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">E</span>Embrizon Technologies</div>
+            <h3>Data Science Project Completion</h3>
+            <p>Open certificate</p>
+          </a>
+          <a class="certification-card reveal" style="--cert-bg:url('certificates/thumbs/embrizon-training.png')" href="certificates/embrizon-data-science-training.pdf" target="_blank" rel="noopener">
+            <div class="certification-brand"><span class="certification-logo">E</span>Embrizon Technologies</div>
+            <h3>Data Science Training Program</h3>
+            <p>Open certificate</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Contact ===== -->
     <section class="section" id="contact">
       <div class="container">
@@ -747,6 +1116,67 @@
   <button class="to-top" id="toTop" aria-label="Back to top">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
   </button>
+
+  <script>
+    // Turn certification cards into accessible tap-to-flip tiles.
+    document.querySelectorAll('.certification-card').forEach((card) => {
+      const href = card.getAttribute('href');
+      const background = card.style.getPropertyValue('--cert-bg');
+      const imageMatch = background.match(/url\(['"]?(.*?)['"]?\)/);
+      const imagePath = imageMatch ? imageMatch[1] : '';
+      const front = document.createElement('div');
+      front.className = 'certification-face certification-front';
+      front.innerHTML = card.innerHTML;
+
+      const hint = front.querySelector('p');
+      if (hint) hint.textContent = 'Click to see';
+
+      const back = document.createElement('div');
+      back.className = 'certification-face certification-back';
+      const image = document.createElement('img');
+      image.src = imagePath;
+      image.alt = 'Preview of the certificate or badge';
+      const label = document.createElement('span');
+      label.className = 'certification-back-label';
+      label.textContent = 'Click to view certificate ↗';
+      back.append(image, label);
+
+      const inner = document.createElement('div');
+      inner.className = 'certification-inner';
+      inner.append(front, back);
+      card.innerHTML = '';
+      card.appendChild(inner);
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', 'Flip certification card');
+      card.setAttribute('aria-expanded', 'false');
+
+      const flip = () => {
+        const flipped = card.classList.toggle('is-flipped');
+        card.setAttribute('aria-expanded', String(flipped));
+      };
+
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
+        const clickedFrontAction = event.target.closest('.certification-front p');
+        const clickedBackAction = event.target.closest('.certification-back-label');
+        if (clickedBackAction) {
+          window.open(href, '_blank', 'noopener');
+        } else if (card.classList.contains('is-flipped') && event.target.closest('.certification-back')) {
+          flip();
+        } else {
+          flip();
+        }
+      });
+
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          flip();
+        }
+      });
+    });
+  </script>
 
   <script src="app.js"></script>
 </body>
