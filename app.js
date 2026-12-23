@@ -73,7 +73,7 @@
   });
 
   /* ---------- Scroll-spy active nav ---------- */
-  const sections = ["about", "experience", "projects", "skills", "contact"]
+  const sections = ["about", "experience", "projects", "skills", "certifications", "contact"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   const linkMap = {};
@@ -212,3 +212,4 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
+

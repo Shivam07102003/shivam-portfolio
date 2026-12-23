@@ -403,6 +403,53 @@
       transition: color .25s ease, transform .25s ease;
     }
 
+    #certifications {
+      scroll-margin-top: 92px;
+    }
+
+    html[data-theme="light"] .certifications-section {
+      background: var(--bg-soft);
+    }
+
+    html[data-theme="light"] .certification-front {
+      color: #123238;
+      background: #eaf7f6;
+    }
+
+    html[data-theme="light"] .certification-front::before {
+      opacity: .22;
+    }
+
+    html[data-theme="light"] .certification-front::after {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .64), rgba(233, 248, 247, .86));
+    }
+
+    html[data-theme="light"] .certification-brand,
+    html[data-theme="light"] .certification-front h3 {
+      color: #123238;
+      text-shadow: none;
+    }
+
+    html[data-theme="light"] .certification-front h3 {
+      background: rgba(255, 255, 255, .68);
+      border-color: var(--user-teal-border);
+    }
+
+    html[data-theme="light"] .certification-front p {
+      color: #176c66;
+      text-shadow: none;
+    }
+
+    html[data-theme="light"] .certification-back {
+      background: var(--surface);
+    }
+
+    html[data-theme="light"] .certification-back-label {
+      color: #087f78;
+      background: rgba(8, 127, 120, .12);
+      border-color: rgba(8, 127, 120, .34);
+    }
+
     @media (max-width: 700px) {
       .hero-initials {
         width: 230px;
